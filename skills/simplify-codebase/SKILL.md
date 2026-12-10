@@ -54,7 +54,14 @@ Run all 7 passes for a full repository overhaul, or run only the specific pass t
 
 ### Pass 7: Test Signal-to-Noise & Strict AI Linting Guardrails
 - Review the test suite: rewrite brittle tests tied to removed private internals into behavior tests covering real edge cases, boundaries, and regressions; preserve full behavioral coverage.
-- Upgrade linter and compiler settings to enforce simplicity permanently across all source directories (backend, API routes, and frontend). Consult [AI Linting Rules Reference](./references/ai-lint-rules.md) for the exact TypeScript/ESLint rule set and project-specific overrides.
+- Upgrade linter and compiler settings to enforce simplicity permanently across all source directories (backend, API routes, CLI, and frontend). Consult the matching language reference for the exact strict rule set and project-specific overrides:
+  - TypeScript / JavaScript: [typescript-lint-rules.md](./references/typescript-lint-rules.md)
+  - Python: [python-lint-rules.md](./references/python-lint-rules.md)
+  - Rust: [rust-lint-rules.md](./references/rust-lint-rules.md)
+  - PHP: [php-lint-rules.md](./references/php-lint-rules.md)
+  - C / C++: [c-cpp-lint-rules.md](./references/c-cpp-lint-rules.md)
+  - Dart / Flutter: [dart-flutter-lint-rules.md](./references/dart-flutter-lint-rules.md)
+  - PowerShell: [powershell-lint-rules.md](./references/powershell-lint-rules.md)
 - Fix every lint and type error until `typecheck`, `lint`, `test`, and all production builds exit 0 cleanly.
 - If the project includes a UI, render and visually inspect the built app in a real browser (desktop and mobile) to confirm zero visual regressions.
 
